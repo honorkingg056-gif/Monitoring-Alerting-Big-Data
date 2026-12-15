@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Data Observability · Parity</title>
+  <link rel="stylesheet" href="/static/monitor.css">
+</head>
+<body>
+  <div class="monitor-shell">
+    <aside class="monitor-sidebar">
+      <a class="monitor-brand" href="/monitor"><span class="brand-mark">P</span><span><strong>Parity</strong><small>DATA OBSERVABILITY</small></span></a>
+      <div class="role-label">ROLE</div><div class="role-chip"><span></span>Monitoring · Read only</div>
+      <div class="nav-label">MONITORING</div>
+      <nav aria-label="Monitoring navigation">
+        <button class="nav-link active" type="button" data-page="dashboard" data-activity="overview_opened">◫ <span>Dashboard</span></button>
+        <button class="nav-link" type="button" data-page="tables" data-activity="tables_opened">▦ <span>Table Monitoring</span></button>
+        <button class="nav-link" type="button" data-page="alerts" data-activity="alerts_opened">♧ <span>Alert Center</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="avatar" id="monitor-avatar">M</span><span><strong id="monitor-username">Monitoring</strong><small>Monitoring role</small></span></div>
+    </aside>
+    <main class="monitor-main">
+      <header class="monitor-topbar"><div><span class="crumb">Data Platform</span><span class="crumb-sep">›</span><strong id="breadcrumb-title">Dashboard</strong></div><div class="topbar-actions"><span class="live-pill"><i></i>PostgreSQL connected</span><span id="updated-at">Loading data…</span><button class="button" id="refresh-button" type="button">↻ Refresh</button><button class="button logout-button" id="logout-button" type="button">Sign out</button></div></header>
+      <section class="content" id="content-root">
+        <div class="heading-row"><div><span class="eyebrow">MONITORING · READ ONLY</span><h1 id="page-title">Data Observability</h1><p id="page-description">A live view of table quality across CTL, ANR, and BASE (Hive).</p></div><span class="period-chip" id="data-mode">PostgreSQL</span></div>
+        <div id="monitor-message" class="message hidden" role="status"></div>
+
+        <div class="monitor-view active" data-view="dashboard">
+          <section class="metric-grid" id="metrics" aria-label="Monitoring overview"></section>
+          <section class="panel pipeline-panel"><div class="section-heading"><div><h2>Data Lineage</h2><p>Validation sequence for each monitored table</p></div><span class="sequence">CTL <b>→</b> ANR <b>→</b> BASE (Hive)</span></div><div class="pipeline-flow"><article><small>CONTROL TOTAL</small><strong>CTL</strong><span>Expected files and records</span></article><i>→</i><article><small>METADATA</small><strong>ANR</strong><span>File manifest and record counts</span></article><i>→</i><article><small>DATA TARGET</small><strong>BASE · HIVE</strong><span>Loaded table results</span></article></div><div class="delta-note">Validation compares CTL−ANR file and record deltas, then ANR−BASE file and record deltas.</div></section>
+          <div class="dashboard-panels">
+            <section class="panel summary-panel"><div class="section-heading"><div><h2>Tables to Review</h2><p>Tables with a non-zero delta or pending BASE data</p></div><button class="text-button" type="button" data-page="tables">View all →</button></div><div id="attention-tables" class="summary-list"><p class="muted">Loading tables…</p></div></section>
+            <section class="panel summary-panel"><div class="section-heading"><div><h2>Latest Alerts</h2><p>Active incidents that need attention</p></div><button class="text-button" type="button" data-page="alerts">View all →</button></div><div id="dashboard-alerts" class="alert-list"><p class="muted">Loading alerts…</p></div></section>
+          </div>
+        </div>
+
+        <section class="monitor-view" data-view="tables">
+          <section class="panel table-panel"><div class="section-heading"><div><h2>Table Monitoring</h2><p>File and record totals, with the four comparison deltas</p></div><span class="count-chip" id="table-count">— tables</span></div><div class="table-wrap"><table><thead><tr><th>Table</th><th>Status</th><th>CTL<br><small>files / records</small></th><th>ANR<br><small>files / records</small></th><th>BASE · Hive<br><small>files / records</small></th><th>Δ files<br>CTL−ANR</th><th>Δ records<br>CTL−ANR</th><th>Δ files<br>ANR−BASE</th><th>Δ records<br>ANR−BASE</th></tr></thead><tbody id="tables-body"><tr><td colspan="9">Loading tables…</td></tr></tbody></table></div><div class="panel-foot">A zero delta means the two stages match. An em dash means the next stage has not reported data.</div></section>
+        </section>
+
+        <section class="monitor-view" data-view="alerts">
+          <section class="panel alert-panel"><div class="section-heading"><div><h2>Alert Center</h2><p>Active and resolved incidents for monitored tables</p></div><span class="count-chip warning" id="alert-count">— active</span></div><div class="alert-list" id="alerts-list"><p class="muted">Loading alerts…</p></div></section>
+        </section>
+
+        <footer class="monitor-footer"><span>Records stored in PostgreSQL · Timestamps follow source data</span><span>Monitoring workspace · Read only</span></footer>
+      </section>
+    </main>
+  </div>
+  <script src="/static/monitor.js" defer></script>
+</body>
+</html>

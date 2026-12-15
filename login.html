@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Login · Sistem Monitoring Alert</title>
+  <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="auth-brand" href="/login"><span class="brand-mark">✓</span><span><strong>Parity</strong><small>SISTEM ALERT DATA</small></span></a>
+    <div class="auth-heading"><span class="eyebrow">AKSES WORKSPACE</span><h1>System Monitoring Big Data</h1><p></p></div>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="Masukkan username">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
+      <button class="primary-button" type="submit">Masuk</button>
+      <p class="form-message" id="form-message" role="status"></p>
+    </form>
+    <!-- <div class="auth-note">Admin mengelola server dan konfigurasi. Role Monitoring hanya dapat melihat hasil monitoring.</div> -->
+  </main>
+  <script src="/static/login.js" defer></script>
+</body>
+</html>

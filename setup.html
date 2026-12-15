@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Setup akun · Sistem Monitoring Alert</title>
+  <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card setup-card">
+    <a class="auth-brand" href="/setup"><span class="brand-mark">✓</span><span><strong>Parity</strong><small>SISTEM ALERT DATA</small></span></a>
+    <div class="auth-heading"><span class="eyebrow">SETUP PERTAMA KALI</span><h1>Buat dua akun role</h1><p>Akun disimpan di PostgreSQL. Password akan disimpan dalam bentuk hash dan tidak dapat dilihat kembali.</p></div>
+    <form id="setup-form">
+      <fieldset><legend>Admin · server</legend>
+        <label for="admin-username">Username Admin</label><input id="admin-username" name="admin_username" autocomplete="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{2,31}" placeholder="contoh: admin.server">
+        <label for="admin-password">Password Admin</label><input id="admin-password" name="admin_password" type="password" autocomplete="new-password" required minlength="10" maxlength="128" placeholder="Minimal 10 karakter">
+      </fieldset>
+      <fieldset><legend>Monitoring · baca saja</legend>
+        <label for="monitor-username">Username Monitoring</label><input id="monitor-username" name="monitor_username" autocomplete="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{2,31}" placeholder="contoh: monitor.data">
+        <label for="monitor-password">Password Monitoring</label><input id="monitor-password" name="monitor_password" type="password" autocomplete="new-password" required minlength="10" maxlength="128" placeholder="Minimal 10 karakter">
+      </fieldset>
+      <button class="primary-button" type="submit">Simpan akun dan lanjut login</button>
+      <p class="form-message" id="form-message" role="status"></p>
+    </form>
+    <div class="auth-note">Setup ini hanya dapat dilakukan sekali, saat database belum memiliki akun. Simpan kedua password dengan aman.</div>
+  </main>
+  <script src="/static/setup.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Admin · Perancangan Implementasi Sistem Alert Monitoring dan Validasi Konsistensi Data Server CTL ANR BASE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/admin" aria-label="Parity Admin, ke ringkasan">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.4 12 3l8 4.4v9.2L12 21l-8-4.4V7.4Z"/><path d="m8 12 2.5 2.5L16.5 8.5"/></svg></span>
+        <span><strong>Parity</strong><small>ADMIN SERVER DATA</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE · SCOPE</div>
+      <select class="workspace-select" id="workspace-select" aria-label="Pilih cakupan ruang kerja" title="Pilih cakupan data"><option>Memuat pilihan…</option></select>
+      <div class="nav-label">ADMIN &amp; MONITORING</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-page="ringkasan"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-page="monitoring"><span class="nav-icon">▤</span>Table Monitoring</button>
+        <button class="nav-item" data-page="rekonsiliasi"><span class="nav-icon">♧</span>Reconciliation</button>
+        <button class="nav-item" data-page="alerts"><span class="nav-icon">♧</span>Alert Center <span class="nav-count" id="nav-alert-count">3</span></button>
+        <button class="nav-item" data-page="pipeline"><span class="nav-icon">⛓</span>Pipeline &amp; Sources</button>
+        <button class="nav-item" data-page="aturan"><span class="nav-icon">☷</span>Rules &amp; Notifications</button>
+        <button class="nav-item" data-page="accounts"><span class="nav-icon">♙</span>Monitoring Accounts</button>
+      </nav>
+      <div class="sidebar-status">
+        <div class="status-title"><span class="pulse-dot"></span>Pemeriksaan operasional</div>
+        <p>Jadwal belum dikonfigurasi<br>12 tabel terpantau · 4 tahap</p>
+      </div>
+      <div class="sidebar-bottom">
+        <a href="#panduan" class="help-link"><span>▣</span>Panduan operasional</a>
+        <div class="user-card"><span class="avatar">AD</span><span><strong>Admin Lokal</strong><small>Admin · Data pusat</small></span><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Data Platform</span><span class="crumb-sep">›</span><span id="breadcrumb-current">Dashboard</span></div>
+        <div class="topbar-right"><span class="system-pill"><i></i><span id="data-mode">PostgreSQL</span></span><span class="last-update">Pembaruan tampilan <b id="updated-time">10:45:00 WIB</b></span><button class="icon-button" aria-label="Notifikasi">♧</button><span class="top-avatar">AD</span><button class="button logout-button" id="logout-button" type="button">Keluar</button></div>
+      </header>
+      <div id="page-content" class="page-content" aria-live="polite"><div class="loading-state">Memuat data monitoring…</div></div>
+      <footer class="page-footer"><span>11 Nov 2026 · Semua waktu WIB (UTC+7) · Evaluasi manual</span><span>PostgreSQL</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
