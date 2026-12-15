@@ -622,24 +622,24 @@ class MonitoringHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/admin/telegram/test":
             if not telegram_alerts.status()["configured"]:
-                self.send_json({"message": "Isi TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID di file .env, lalu mulai ulang server."}, 400)
+                self.send_json({"message": "Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Railway Variables, then redeploy."}, 400)
                 return
             try:
                 telegram_alerts.send_test_message()
-                self.send_json({"message": "Pesan tes berhasil dikirim ke Telegram pribadi."})
+                self.send_json({"message": "Test notification sent to your private Telegram chat."})
             except RuntimeError as error:
                 self.send_json({"message": str(error)}, 502)
             return
         if path == "/api/admin/telegram/current":
             if not telegram_alerts.status()["configured"]:
-                self.send_json({"message": "Isi TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID di file .env, lalu mulai ulang server."}, 400)
+                self.send_json({"message": "Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Railway Variables, then redeploy."}, 400)
                 return
             if not database.postgres_enabled():
-                self.send_json({"message": "PostgreSQL harus aktif untuk mengirim ringkasan monitoring saat ini."}, 503)
+                self.send_json({"message": "The database must be available to send the current monitoring report."}, 503)
                 return
             try:
                 issue_count = telegram_report.send_report(snapshot(), alert=False)
-                message = "Ringkasan monitoring saat ini dikirim ke Telegram ({} tabel perlu perhatian).".format(issue_count)
+                message = "Current monitoring report sent to Telegram ({} tables need attention).".format(issue_count)
                 self.send_json({"message": message})
             except RuntimeError as error:
                 self.send_json({"message": str(error)}, 502)

@@ -270,3 +270,4 @@ tbody tr:hover { background: #f8fbff; }
 @media (max-width: 800px) { .kpi-strip.four { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 680px) { .source-detail-grid { grid-template-columns: 1fr; }.pipeline-row { grid-template-columns: 1fr; gap: 4px; }.pipeline-arrow { transform: rotate(90deg); height: 12px; line-height: 12px; } }
 .dashboard-chip{display:inline-flex;align-items:center;min-height:31px;padding:0 11px;border:1px solid #dce4ef;border-radius:6px;background:#fff;color:#65758d;font-size:9px;font-weight:700;white-space:nowrap}
+.topbar .system-pill,.topbar .last-update,.page-footer,.heading-actions .dashboard-chip{display:none}

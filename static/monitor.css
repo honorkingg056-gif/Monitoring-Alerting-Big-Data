@@ -13,3 +13,4 @@ tbody tr[data-monitor-table]{cursor:pointer}tbody tr.selected{background:#edf4ff
 .table-panel,.alert-panel{min-height:230px}
 @media(max-width:1100px){.dashboard-panels{grid-template-columns:1fr}}
 @media(max-width:650px){.attention-row{grid-template-columns:minmax(80px,1fr) auto}.attention-delta{grid-column:1/-1;text-align:left}}
+.monitor-topbar .live-pill,.monitor-topbar #updated-at,.heading-row .period-chip,.monitor-footer{display:none}

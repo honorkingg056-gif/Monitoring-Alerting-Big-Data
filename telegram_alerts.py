@@ -50,7 +50,7 @@ def _send_message(text):
     token = _token()
     chat_id = _chat_id()
     if not token or not chat_id:
-        raise RuntimeError("Isi TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID di file .env, lalu mulai ulang server.")
+        raise RuntimeError("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Railway Variables, then redeploy.")
 
     url = "https://api.telegram.org/bot{}/sendMessage".format(token)
     body = urlencode({
@@ -81,16 +81,16 @@ def _send_message(text):
 def send_test_message():
     now = datetime.now(_WIB).strftime("%d %b %Y %H:%M:%S WIB")
     _send_message(
-        "✅ <b>Telegram alert terhubung</b>\n"
-        "Sistem monitoring PostgreSQL berhasil mengirim pesan uji.\n"
-        "Waktu: {}".format(escape(now))
+        "✅ <b>Telegram alerts connected</b>\n"
+        "The monitoring system successfully sent a test message.\n"
+        "Time: {}".format(escape(now))
     )
 
 
 def send_current_alert(snapshot):
     """Send the current table summary on demand, even if no state changed."""
     if not _configured():
-        raise RuntimeError("Isi TELEGRAM_BOT_TOKEN dan TELEGRAM_CHAT_ID di file .env, lalu mulai ulang server.")
+        raise RuntimeError("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Railway Variables, then redeploy.")
     issues = _table_issues(snapshot)
     if issues:
         for message in _alert_messages(snapshot, issues):
